@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">CRM Demo</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f9fafb;
+        }
+        .navbar-brand {
+            font-weight: 600;
+        }
+        .content {
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/requests">CRM System lab 5</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="/requests">All</a>
+            <a class="nav-link" href="/requests/pending">Pending</a>
+            <a class="nav-link" href="/requests/processed">Processed</a>
+            <a class="nav-link btn btn-success text-white ms-3" href="/requests/new">+ Add Request</a>
+        </div>
+    </div>
+</nav>
+
+<div class="content container" th:fragment="content">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

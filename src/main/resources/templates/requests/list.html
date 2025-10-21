@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Requests</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f9fafb;
+        }
+        .container {
+            margin-top: 40px;
+        }
+        .table th, .table td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/requests">CRM System lab 5</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="/requests">All</a>
+            <a class="nav-link" href="/requests/pending">Pending</a>
+            <a class="nav-link" href="/requests/processed">Processed</a>
+            <a class="nav-link btn btn-success text-white ms-3" href="/requests/new">+ Add Request</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="text-center mb-4">All Applications</h2>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>User Name</th>
+            <th>Course Name</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="req : ${requests}">
+            <td th:text="${req.id}"></td>
+            <td th:text="${req.userName}"></td>
+            <td th:text="${req.courseName}"></td>
+            <td th:text="${req.phone}"></td>
+
+            <!-- Проверяем статус -->
+            <td>
+                <span th:if="${!req.handled}" class="badge bg-warning text-dark">Pending</span>
+                <span th:if="${req.handled}" class="badge bg-success">Processed</span>
+            </td>
+
+            <td>
+                <a th:href="@{/requests/{id}(id=${req.id})}" class="btn btn-primary btn-sm">View</a>
+                <form th:action="@{/requests/{id}/delete(id=${req.id})}" method="post" style="display:inline-block">
+                    <button type="submit" class="btn btn-danger btn-sm"
+                            onclick="return confirm('Delete this request?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(requests)}">
+            <td colspan="6" class="text-center text-muted">No requests found</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
